@@ -1,6 +1,6 @@
 # AdGuard Home 助手 · 导航
 
-OpenWrt / ImmortalWrt / iStoreOS 上的 LuCI 插件，把 AdGuard Home 的安装、DNS 接管和服务管理收进一个页面：装内核、接 DNS、看状态，三步完成。
+OpenWrt / ImmortalWrt / iStoreOS 轻量级 AdGuard Home LuCI 管理助手插件。三步完成装内核、接 DNS、看状态，兼容 `.ipk` 与 25.12 `apk` 系统。
 
 > 插件只负责「装内核 + 接 DNS + 管服务」；过滤规则、查询日志、家长控制仍在 AdGuard Home 面板里操作。
 
@@ -8,11 +8,12 @@ OpenWrt / ImmortalWrt / iStoreOS 上的 LuCI 插件，把 AdGuard Home 的安装
 
 ## 快速开始
 
-1. **安装插件**：到 [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) 下载对应安装包，在 LuCI「系统 → 软件包 → 上传安装包」上传；
+1. **安装插件**：到 [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) 下载安装包；25.12 / `apk` 系统直接运行 `install.sh`；
 2. **安装内核**：打开 **服务 → AdGuard Home 助手 → 概览**，点「安装/更新内核」；
 3. **一键启用**：点「一键启用」，再用 **admin / admin123** 打开控制台。
 
-跑通后建议到「基础设置」改掉默认面板密码。
+跑通后建议到「基础设置」改掉默认面板密码。完整步骤见
+[README · 安装](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#安装)。
 
 ---
 
@@ -33,7 +34,7 @@ OpenWrt / ImmortalWrt / iStoreOS 上的 LuCI 插件，把 AdGuard Home 的安装
 curl -fsSL https://raw.githubusercontent.com/Ozero-top/luci-app-adguardhome-lite/main/install.sh | sh
 ```
 
-完整安装说明、参数与卸载方式见
+完整参数与卸载方式见
 [README · 安装](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#安装)。
 
 ---
@@ -42,14 +43,14 @@ curl -fsSL https://raw.githubusercontent.com/Ozero-top/luci-app-adguardhome-lite
 
 | 想看什么 | 去哪里 |
 |---|---|
-| 项目介绍、功能特性、兼容性 | [README](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md) |
-| 安装包选择、上传安装、脚本安装、卸载回滚 | [README · 安装](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#安装) |
-| 安装后逐项验证、SSH 深度检查 | [安装与使用说明 · 第 5 节](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md) |
-| 四种 DNS 接管方式怎么选、链路走向 | [README · DNS 接管方式](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#dns-接管方式) |
-| 排除接口 / 客户端（哪些设备不进 AdGuard Home） | [README · 排除接口与客户端](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#排除接口与客户端仅接管-53) |
-| 常见故障（断网、解析失败、抢端口、面板打不开） | [安装与使用说明 · 第 9 节](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md) |
-| 每个版本改了什么 | [安装与使用说明 · 版本记录](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md) 或 [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) |
-| 从零上手的长文说明 | [博客 · AdGuard Home 助手](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/博客-AdGuardHome-lite.md) |
+| 项目介绍、核心能力、适用环境 | [README · 结构化摘要](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#结构化摘要) |
+| 功能特性、兼容性、安装、构建 | [README](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md) |
+| 安装后逐项检查 | [安装与使用说明 · 2.4 安装后检查](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md#24-安装后检查) |
+| 四种 DNS 接管方式怎么选 | [README · DNS 接管方式](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#dns-接管方式) |
+| 排除接口 / 客户端 | [README · 排除接口与客户端](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#排除接口与客户端仅接管-53) |
+| 常见问题（11 条 Q&A） | [README · 常见问题（FAQ）](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#常见问题faq) |
+| 断网、解析失败、端口冲突 | [安装与使用说明 · 6. 常见问题](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md#6-常见问题) |
+| 每个版本改了什么 | [安装与使用说明 · 9. 版本记录](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md#9-版本记录) 或 [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) |
 | 自己构建 ipk | [README · 构建](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#构建) |
 
 ---
@@ -78,15 +79,18 @@ nft list chain inet fw4 agh_dns_redirect   # 应能看到 redirect to :53
 - **忘记面板密码？** 到「基础设置」页底部「修改面板密码」重设。
 - **Clash 停了就解析不了？** 「接管 53」链路里 DNSMasq 上游是 Clash 的 7874，Clash 必须开着，这是设计如此。
 - **面板打不开 13800？** 确认插件服务在跑，端口没被防火墙拦；不要把 13800 映射到公网。
+- **25.12 装不上 ipk？** 25.12 起使用 `apk`，改用 `install.sh` 安装。
 
-更多排查见
-[安装与使用说明 · 第 9 节](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md)。
+更多问题见
+[README · 常见问题（FAQ）](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#常见问题faq)
+或
+[安装与使用说明 · 6. 常见问题](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/docs/安装与使用说明.md#6-常见问题)。
 
 ---
 
 ## 反馈
 
 - 问题反馈：[Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues)
-- 安全问题请勿公开提 Issue，按 [README · 安全建议](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md#安全建议) 处理
+- 安全问题请勿公开提 Issue，请通过仓库主页的联系方式私下反馈。
 
 > 本 Wiki 只做导航，功能细节以仓库文档为准；文档更新时不会重复维护两份。
