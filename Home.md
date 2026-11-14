@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 轻量级 AdGuard Home LuCI 管理插件。把「装内核、接 DNS、看状态」收进一个页面，三步完成，不需要手改配置。
 
-当前版本：`1.3.0` ｜ 许可证：GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues)
+当前版本：`1.3.1` ｜ 许可证：GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues)
 
 ---
 
@@ -49,7 +49,7 @@ OpenWrt / ImmortalWrt / iStoreOS 轻量级 AdGuard Home LuCI 管理插件。把�
 | 账号 / 密码 | `admin` / `admin123` |
 | DNS 接管 | 接管 53 端口，DNSMasq 移到 `1745` |
 | 上游 DNS | `127.0.0.1:1745` |
-| 过滤规则 | 11 个订阅 + 1 个白名单 |
+| 过滤规则 | 11 个订阅，默认按 512MB 档启用 6 个；白名单默认关闭 |
 | 统计 / 查询日志 | 保留 30 天，查询日志只存内存 |
 | DNS 缓存 | 开启，16MB，最小 TTL 0，乐观缓存关闭 |
 | 加密上游 | 关闭（仅「Clash 前置」可开启） |
