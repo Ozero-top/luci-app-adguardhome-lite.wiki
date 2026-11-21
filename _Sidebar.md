@@ -18,3 +18,5 @@
 - [README](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md)
 - [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases)
 - [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues)
+- [AGH管理中心官网](https://agh.ozero.top)
+
