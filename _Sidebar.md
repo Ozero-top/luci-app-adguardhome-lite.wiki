@@ -1,4 +1,6 @@
-**AdGuard Home 助手**
+**AdGuard Home 管理中心**
+
+`v1.3.7-6`
 
 - [[Home]]
 - [[安装与升级]]
@@ -12,6 +14,7 @@
 
 ---
 
+- [安装脚本](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/install.sh)
 - [README](https://github.com/Ozero-top/luci-app-adguardhome-lite/blob/main/README.md)
 - [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases)
 - [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues)

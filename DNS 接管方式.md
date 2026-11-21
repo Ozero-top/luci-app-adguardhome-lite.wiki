@@ -1,25 +1,28 @@
 # DNS 接管方式
 
-插件提供四种接管方式，在「基础设置 → 插件配置 → DNS 接管方式」切换。切换时会先恢复接管前的 DNSMasq 设置，再按新方式配置，不会叠加。
+插件提供五种接管方式，在「基础设置 → 插件配置 → DNS 接管方式」切换。切换时会先恢复接管前的 DNSMasq 设置，再按新方式配置，不会叠加。
 
-## 1. 四种方式
+## 1. 五种方式
 
-| 方式 | 完整链路 | 适用场景 |
-|---|---|---|
-| **接管 53 端口**（默认） | 客户端 → 53 AdGuard Home → 1745 DNSMasq → 7874 Clash DNS / 上游 DNS | 想逐设备统计；装了 Clash、开着 DNS 劫持 / 转发也能用 |
-| DNSMasq 上游 | 客户端 → 53 DNSMasq → 5333 AdGuard Home → 自动上游 | 不想让 AdGuard Home 占 53，且没有程序抢 53 |
-| Clash 前置 | 客户端 → Clash 劫持 → 7874 Clash DNS → 5335 AdGuard Home → 真实 DNS | 不想让 AdGuard Home 占 53，不需要逐设备统计 |
-| 仅面板模式 | 不接管 DNS，仅提供管理面板 | 先体验面板，或手动接管 |
+| 方式 | AdGuard Home | DNSMasq | 完整链路 | 适用场景 |
+|---|---|---|---|---|
+| **接管 53 端口**（默认） | 53 | 1745 | 客户端 → 53 AGH → 1745 DNSMasq → 7874 Clash DNS / 上游 DNS | 想逐设备统计；装了 Clash、开着 DNS 劫持 / 转发也能用 |
+| **PassWall 前置** | 53 | 1745 | 客户端 → 53 AGH → 11400 起 PassWall DNS → 分流 | 装了 PassWall、不想关它的 DNS 劫持，又想保留过滤与统计 |
+| DNSMasq 上游 | 5333 | 53 | 客户端 → 53 DNSMasq → 5333 AGH → 自动上游 | 不想让 AGH 占 53，且没有程序抢 53 |
+| Clash 前置 | 5335 | 53 | 客户端 → Clash 劫持 → 7874 Clash DNS → 5335 AGH → 真实 DNS | 不想让 AGH 占 53，不需要逐设备统计 |
+| 仅面板 | 不接管 | 53 | 不接管 DNS，仅提供管理面板 | 先体验面板，或手动接管 |
 
 ### 怎么选
 
 | 目标 | 推荐 |
 |---|---|
-| 逐设备统计、所有域名先过滤，同时保留 fake-IP 与分流 | 接管 53 + Clash DNS 劫持 / 转发 |
-| 不使用 Clash | 接管 53 |
-| 不想让 AdGuard Home 占 53，也不在乎逐设备统计 | Clash 前置 |
+| 逐设备统计、所有域名先过滤，同时保留 fake-IP 与分流 | 「接管 53」+ Clash DNS 劫持 / 转发 |
+| 装了 PassWall，不想关闭它的 DNS 劫持 | 「PassWall 前置」 |
+| 不使用 Clash / PassWall | 「接管 53」 |
+| 不想让 AGH 占 53，也不在乎逐设备统计 | 「Clash 前置」 |
+| 只想打开面板 | 「仅面板」 |
 
-> 不要同时让一方的上游指向另一方：Clash 前置的上游必须是真实 DNS，否则会形成查询环。
+> 前置模式的上游必须是真实 DNS，不要让两方上游互相指向，否则形成查询环。
 
 ---
 
@@ -50,11 +53,36 @@ nft list chain inet fw4 dstnat | grep 'Clash DNS Hijack'
 
 - 有 `agh_dns_redirect` 链且含 `redirect to :53`：正常；
 - 没有该链且 Clash 劫持直接指向 `:7874`：查询会跳过 AdGuard Home，重新保存一次「接管 53 端口」；
-- 面板提示「被 Clash 绕过」时同样按上面的方式处理，或改用 Clash 前置。
+- 面板提示「被 Clash 绕过」时同样按上面的方式处理，或改用「Clash 前置」。
 
 ---
 
-## 3. 排除接口与客户端（仅接管 53）
+## 3. PassWall 前置
+
+PassWall 默认开着 DNS 劫持，会把局域网 53 查询收到自己的 DNS（端口从 `11400` 起动态分配）。选「PassWall 前置」不需要关闭它：
+
+```text
+客户端 → 53 AdGuard Home（过滤、记录真实设备 IP）
+      → 127.0.0.1:<PassWall DNS 端口>（国内外分流）→ 真实 DNS
+```
+
+- 插件自建 `agh_dns_redirect` 链使用 `priority -102`，比 PassWall 的 `-101` 更靠前，53 查询先进入 AdGuard Home；
+- 系统 DNSMasq 仍移到 `1745`，AdGuard Home 上游写成 `127.0.0.1:<端口>`，端口从 `/tmp/etc/passwall/var` 读取；
+- PassWall 未启用时上游回退 `127.0.0.1:1745`，不会断网；
+- 该模式不支持「排除接口 / 客户端」，排除的设备会直接落到 PassWall 劫持，有分流但不经过 AdGuard Home；
+- PassWall 重启换了 DNS 端口时，概览会提示「上游未指向当前 PassWall DNS」，重新保存一次即可。
+
+检查：
+
+```sh
+nft list chain inet fw4 agh_dns_redirect
+```
+
+看到 `redirect to :53` 即为正常；没有这条链时，重新保存一次对应的接管方式。
+
+---
+
+## 4. 排除接口与客户端（仅接管 53）
 
 访客网络、IoT 网段或某台自建 DNS 的设备不想被过滤时，在「基础设置 → 插件配置」填写：
 
@@ -75,7 +103,7 @@ nft list chain inet fw4 agh_dns_redirect
 
 ---
 
-## 4. 自定义域名转发（`server=/域名/IP`）
+## 5. 自定义域名转发（`server=/域名/IP`）
 
 DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式表现不同：
 
@@ -86,7 +114,7 @@ DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式
 
 ---
 
-## 5. Clash 前置说明
+## 6. Clash 前置说明
 
 部分 Clash 配置会把 53 查询直接劫持到 7874。如果不想让 AdGuard Home 占 53，可选「Clash 前置」，插件会自动：
 
@@ -103,7 +131,7 @@ DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式
 
 ---
 
-## 6. 「Clash 串联」为什么下线
+## 7. 「Clash 串联」为什么下线
 
 该模式曾把 `server=/#/127.0.0.1#5333` 写进 DNSMasq 的 `conf-dir`，让查询先过 AdGuard Home 再交给 Clash。实际环境中：
 
@@ -115,12 +143,13 @@ DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式
 
 ---
 
-## 7. 启动顺序
+## 8. 启动顺序
 
-开机顺序固定为 **DNSMasq（19）→ AdGuard Home（95）→ Clash（99）**：
+开机顺序固定为 **DNSMasq（19）→ AdGuard Home（95）→ Clash / PassWall（99）**：
 
 - 接管 53 时，AdGuard Home 依赖先启动的 DNSMasq（1745）；
-- Clash 前置时，Clash 的上游写着 `127.0.0.1:5335`，必须等 AdGuard Home 先监听。
+- Clash 前置时，Clash 的上游写着 `127.0.0.1:5335`，必须等 AdGuard Home 先监听；
+- PassWall 前置下，PassWall 启动后才会开始分流，上游按默认端口 `11400` 预写，不阻塞上网。
 
 插件已注册 `START=95`、`STOP=01`，无需手动调整。
 
@@ -128,16 +157,18 @@ DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式
 |---|---|---|
 | Clash 前置 | 无 | AdGuard Home 上游是真实 DNS，不依赖 Clash |
 | 接管 53 端口 | 可与 Clash 劫持同用 | 自定义链先收回 53，再经 DNSMasq（1745）交给 Clash（7874） |
+| PassWall 前置 | PassWall 启动后分流 | 收回链先占 53，上游指向 PassWall DNS；未启动时回退 1745 |
 | DNSMasq 上游 / 仅面板 | 无 | 不涉及 53 端口劫持 |
 
 Clash 重启期间 DNS 会短暂中断 1～2 秒，属正常现象。
 
 ---
 
-## 8. 切换与停止
+## 9. 切换与停止
 
 - 切换方式：先把 DNSMasq 恢复为接管前的端口、`noresolv`、`resolvfile`、`server`，再按新方式配置；
 - 停止服务或卸载：执行同样的恢复逻辑，不写入公共 DNS；
-- 「接管 53」创建的 nft 链会在停止时删除，避免残留规则影响系统 DNS。
+- 「接管 53」「PassWall 前置」创建的 nft 链会在停止时删除，避免残留规则影响系统 DNS；
+- 切换后建议在概览点「开始检测」，确认内核、进程、端口与 53 链路正常。
 
 相关检查命令见 [[排障手册]]。
