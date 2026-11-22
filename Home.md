@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.7-6` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
+`v1.3.7-7` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -23,6 +23,13 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.7-7
+
+- **界面更清爽**：配色向 AdGuard Home 原生风格靠拢，运行状态改为紧凑排列，设置页间距收紧。
+- **查询日志更好用**：支持「全部 / 已拦截 / 已放行」筛选、搜索与翻页，每条显示命中规则与所属订阅。
+- **日志分开显示**：按持久化状态、服务操作、订阅更新、系统日志、内核安装分区，系统日志最新在前，默认 5 秒自动刷新。
+- **手动检查更新**：点击版本号即可立即检查新版本。
 
 ### 1.3.7-6
 
@@ -66,8 +73,8 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 
 ### 可观测与维护
 
-- 概览四项统计，每 10 秒刷新；查询日志最近 20 条。
-- 运行日志按级别筛选，每条带原因码；订阅更新单独记录。
+- 概览四项统计，每 10 秒刷新；查询日志支持筛选、搜索与翻页。
+- 运行日志按类型分区，支持级别筛选与原因码；订阅更新单独记录。
 - 只读「DNS 自检」检查内核、进程、管理端口与本机 53 链路。
 - 插件在线更新、强制重装与降级；旧版残留检测与一键清理。
 - 暗色 / 浅色主题。
