@@ -20,7 +20,7 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 
 安装方式与参数见 [[安装与升级]]，启用后的页面说明见 [[快速上手]]。
 
-> Android 用户可下载 Release 中的 `AGHTools<版本>.apk`，支持路由器管理与客户端 DNS 过滤，见 [[功能说明]] 第 9 节。
+> Android 用户可下载 Release 中的 `AGHTools<版本>.apk`，支持路由器管理与手机端 DNS 过滤，见 [[功能说明]] 第 9 节。
 
 ---
 
@@ -28,9 +28,9 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 
 ### 1.3.7-9
 
-- **AGHTools 管理器 Android App**：路由器管理与客户端 DNS 过滤两种模式。
+- **AGHTools 管理器 Android App**：路由器管理与手机端 DNS 过滤两种模式。
 - **路由器管理**：服务启停、查询 / 系统日志、过滤规则与成人内容开关、设置、内核与插件更新。
-- **客户端过滤**：仅接管 DNS，2GB 六类规则，应用分流、开机自启、通知栏 / 磁贴暂停、拦截日志分页。
+- **手机端过滤**：仅接管 DNS，2GB 六类规则，应用分流、开机自启、通知栏 / 磁贴暂停、拦截日志分页。
 - **插件适配**：新增 `/session` 接口供 App 鉴权；修正查询日志「已放行」误标拦截；2GB 档位补齐外语分区（共 6 类）。
 
 ### 1.3.7-8
