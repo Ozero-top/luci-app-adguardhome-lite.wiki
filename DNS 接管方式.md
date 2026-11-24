@@ -24,6 +24,17 @@
 
 > 前置模式的上游必须是真实 DNS，不要让两方上游互相指向，否则形成查询环。
 
+### DHCP DNS 自动下发
+
+DNSMasq 被移到 1745 后不会自动向客户端下发 DNS。启用「接管 53」「PassWall 前置」时，插件会遍历所有启用的 DHCP 服务段，为每段补一条 `option 6`：
+
+- 指向该网段自己的网关地址（LAN 用 LAN 地址，访客 / IoT 用各自接口地址），而不是统一用 LAN 地址；
+- 跳过 `ignore=1` 的网段，以及已经手动配置过 `6,` 的网段；
+- 地址变化时先撤旧值；只有实际发生变化才重启 dnsmasq；
+- 停止、切换接管方式或卸载时，只移除插件自己写入的条目。
+
+排查时对应 `uci get dhcp.<段名>.dhcp_option` 与 `adguardhome_lite.main.added_dhcp_option`。
+
 ---
 
 ## 2. 接管 53 + Clash（推荐组合）
@@ -40,7 +51,9 @@ Clash 开着 DNS 劫持和 DNS 转发时：
       → 1745 DNSMasq → 7874 Clash DNS（fake-IP、分流）→ 真实 DNS
 ```
 
-插件会写入独立的 `agh_dns_redirect` 链（`priority -101`），排在 Clash 规则之前，把局域网设备的 53 查询（IPv4 + IPv6）收回路由器 53 端口。所以 Clash 的劫持目标写 `:53`、`:1745` 还是 `:7874`，都不会跳过 AdGuard Home。写入后会实际校验规则是否存在，缺失时自动重载防火墙。
+插件会写入独立的 `agh_dns_redirect` 链（`priority -101`），排在 Clash 规则之前，把局域网设备的 53 查询（IPv4 + IPv6）收回路由器 53 端口。所以 Clash 的劫持目标写 `:53`、`:1745` 还是 `:7874`，都不会跳过 AdGuard Home。每次应用都会实际校验规则是否存在，被防火墙重载或固件脚本清掉时自动重建。
+
+> KuWrt / iStoreOS 25.12 的 DNSMasq 内置「DNS 劫持」（`dns_redirect`）以 `-105` 优先级运行，会抢在收回链之前。插件在「接管 53」「PassWall 前置」下会自动关闭并记录，停止、切换或卸载时恢复；若被固件或其它插件重新开启，状态页会提示重新保存当前接管方式。
 
 过滤、逐设备统计、fake-IP 与分流可以同时保留。Clash 必须保持运行（DNSMasq 上游指向 7874），停止时会解析失败。
 
@@ -68,6 +81,7 @@ PassWall 默认开着 DNS 劫持，会把局域网 53 查询收到自己的 DNS�
 
 - 插件自建 `agh_dns_redirect` 链使用 `priority -102`，比 PassWall 的 `-101` 更靠前，53 查询先进入 AdGuard Home；
 - 系统 DNSMasq 仍移到 `1745`，AdGuard Home 上游写成 `127.0.0.1:<端口>`，端口从 `/tmp/etc/passwall/var` 读取；
+- 同样会自动为各 DHCP 网段下发 option 6（见上文「DHCP DNS 自动下发」）；
 - PassWall 未启用时上游回退 `127.0.0.1:1745`，不会断网；
 - 该模式不支持「排除接口 / 客户端」，排除的设备会直接落到 PassWall 劫持，有分流但不经过 AdGuard Home；
 - PassWall 重启换了 DNS 端口时，概览会提示「上游未指向当前 PassWall DNS」，重新保存一次即可。
@@ -169,6 +183,8 @@ Clash 重启期间 DNS 会短暂中断 1～2 秒，属正常现象。
 - 切换方式：先把 DNSMasq 恢复为接管前的端口、`noresolv`、`resolvfile`、`server`，再按新方式配置；
 - 停止服务或卸载：执行同样的恢复逻辑，不写入公共 DNS；
 - 「接管 53」「PassWall 前置」创建的 nft 链会在停止时删除，避免残留规则影响系统 DNS；
+- 插件补的 DHCP `option 6` 会按记录逐段移除，用户手动配置的条目保留；
+- KuWrt / iStoreOS 的 `dns_redirect` 若由插件关闭过，会在停止、切换或卸载时恢复原值；
 - 切换后建议在概览点「开始检测」，确认内核、进程、端口与 53 链路正常。
 
 相关检查命令见 [[排障手册]]。
