@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.12-4` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
+`v1.3.13-2` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,20 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.13-2
+
+- **标题栏适配**：导航独立成行，标题、状态与按钮的字号和高度放大到合适比例，窄屏自动换行。
+- **顶栏精简**：移除重复的内核版本徽标，内核版本仍在「运行状态」显示。
+- **DNS 解析**：「上游来源」下拉与「当前生效」紧贴标签；选「自定义」后，自定义上游列表与上游来源同一行横向并列。
+- **视觉统一**：过滤统计区块线条加粗，颜色与标题 Logo 一致；面板自动跟随 LuCI 明暗主题。
+
+### 1.3.13-1
+
+- **全新界面**：改为顶栏 + 页签式操作台（概览 / 基础设置 / 过滤规则 / 高级配置 / 运行日志 / 使用说明），深浅色主题一键切换。
+- **布局更紧凑**：说明文字并入标题同一行，设置项标签与控件左右对齐；概览拆成状态带、过滤统计、初始化步骤与服务控制。
+- **过滤规则独立成页**：5 个开关单行排列，订阅列表与自定义规则集中管理。
+- **修复**：暗色主题下面板两侧出现黑边；初始化配置不再自动收起。
 
 ### 1.3.12-4
 
