@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.13-2` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
+`v1.3.13-7` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,40 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.13-7
+
+- **统计更实时**：概览过滤统计刷新周期由 10 秒缩短到 2 秒，切回页面立即刷新，数值与 AdGuard Home 面板基本一致。
+- **修复自检无弹窗**：静态资源版本号改用文件修改时间，升级后浏览器自动加载新脚本，不再因缓存导致点击「开始检测」没有反应。
+- **升级提示**：如页面仍显示旧界面，按 Ctrl+F5 强制刷新一次。
+
+### 1.3.13-6
+
+- **适配手机 App 控制**：配置、规则、日志、内核与插件接口与 Android 版「AGHTools 管理器」对齐。
+- **保存设置保留面板地址**：从 App 保存设置时不再覆盖 `webaddr`。
+- **PassWall 上游端口检查**：概览新增上游端口校验提示。
+- **面板细节修复**：修正主题监听与页面初始化顺序，刷新后不再闪回默认主题。
+- **Android App**：同步发布 0.1.12，界面重做，新增手机端本地过滤。
+
+### 1.3.13-5
+
+- **页签记忆**：刷新页面后停留在当前页签。
+- **自检弹窗**：DNS 自检结果改为弹窗显示。
+- **加密上游布局**：修复「自定义上游」输入框与提示挤压的问题。
+
+### 1.3.13-4
+
+- **切换代理不再断网**：切换到 PassWall / PassWall2 时同步更新 AdGuard Home 上游。
+- **按实际监听判断**：检测 DNS 端口是否真的在监听，而不只看 `enabled` 标志。
+- **防抖与自愈**：新上游连续稳定 25 秒才落盘，管理端口未就绪时不再重启内核。
+- **自检三态**：区分「正常 / 提示 / 异常」，不再误报整体失败。
+
+### 1.3.13-3
+
+- **并发安全**：保存设置、切换接管方式与停止服务改为串行执行。
+- **禁用不再断网**：`enabled=0` 且残留「接管 53」时先恢复 DNSMasq。
+- **旧配置模板清理**：自动清理升级遗留的 `/etc/config/adguardhome_lite-opkg`。
+- **状态可监控**：新增 `dns_mode.sh status-json`。
 
 ### 1.3.13-2
 
