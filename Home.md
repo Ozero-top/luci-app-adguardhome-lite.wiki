@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.13-7` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)
+`v1.3.13-9` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,13 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.13-9
+
+- **界面优化**：导航改为胶囊标签，顶栏加入定位说明与主题图标按钮，暗色主题更沉稳。
+- **过滤规则分板块**：订阅列表与自定义规则拆成两张卡片，新增规则订阅项目入口，移除下载源中的自建备用。
+- **页脚改版**：「过滤效果测试」改为玻璃质感按钮，右侧为项目官网与 GitHub 图标入口。
+- **状态更实时**：顶栏状态胶囊显示当前动作（接管 DNS / 重启 / 关闭 / 应用配置等）。
 
 ### 1.3.13-7
 
