@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.13-7` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)- 
+`v1.3.13-7` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.top)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -127,7 +127,7 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ### DNS 接入
 
 - **五种方式**：接管 53、PassWall 前置、DNSMasq 上游、Clash 前置、仅面板；旧「Clash 串联」自动迁移。
-- **Clash 共存**：`agh_dns_redirect` 链先收回 53 查询，劫持目标写 `:53`、`:1745` 或 `:7874` 都不影响过滤。
+- **Clash 共存**：`agh_dns_redirect` 链先收回 53 查询，劫持目标写 `:53`、`:1745` 或 `:7874` 都不影响过滤。是否经过 Clash DNS 取决于 Clash 的「DNS 转发」：开启时 DNSMasq 上游为 `127.0.0.1#7874`，未开启时直接走 WAN / ISP DNS，链路里没有 7874。
 - **PassWall 共存**：无需关闭其 DNS 劫持，收回链用 `priority -102` 先接住查询，上游自动指向 PassWall 动态 DNS 端口。
 - **低侵入**：停止或卸载时按原值恢复 DNSMasq，不写入公共 DNS。
 - **按接口 / 客户端放行**：接管 53 时可排除指定接口与 IP/CIDR，交给 DNSMasq 直接应答。
@@ -137,13 +137,13 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ### 过滤与看护
 
 - 订阅、自定义规则、安全搜索、浏览安全、成人内容拦截、家长控制、DoH 服务器拦截各自独立开关。
-- 预置规则按内存 512MB / 1GB / 2GB+ 分三档（3 / 4 / 5 个分类列表），广告根域兜底。
+- 预置规则按内存 512MB / 1GB / 2GB+ 分三档（3 / 4 / 6 个分类列表），广告根域兜底。
 - 看护进程由 procd 托管，内核异常退出 30 秒内自动恢复 DNSMasq。
 - 配置保存前自动校验并留备份，失败自动回滚。
 
 ### 可观测与维护
 
-- 概览四项统计，每 10 秒刷新；查询日志支持筛选、搜索与翻页。
+- 概览四项统计，每 2 秒刷新，切回页面立即刷新；查询日志支持筛选、搜索与翻页。
 - 运行日志按类型分区，支持级别筛选与原因码；订阅更新单独记录。
 - 只读「DNS 自检」检查内核、进程、管理端口与本机 53 链路。
 - 插件在线更新（跨版本更新说明、失败自动回滚）、强制重装与降级；旧版残留检测与一键清理。
@@ -176,7 +176,7 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 | 账号 / 密码 | `admin` / `admin123` |
 | DNS 接管 | 接管 53 端口，DNSMasq 移到 `1745` |
 | 上游 DNS | `127.0.0.1:1745` |
-| 预置规则 | 按内存 512MB / 1GB / 2GB+ 启用 3 / 4 / 5 个分类列表；白名单默认添加但不启用 |
+| 预置规则 | 按内存 512MB / 1GB / 2GB+ 启用 3 / 4 / 6 个分类列表；白名单默认添加但不启用 |
 | 统计 / 查询日志 | 保留 30 天，查询日志只存内存 |
 | DNS 缓存 | 开启，16MB，最小 TTL 0，乐观缓存关闭 |
 | 加密上游 | 关闭（仅「Clash 前置」可开启） |

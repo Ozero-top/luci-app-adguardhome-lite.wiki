@@ -6,7 +6,7 @@
 
 | 方式 | AdGuard Home | DNSMasq | 完整链路 | 适用场景 |
 |---|---|---|---|---|
-| **接管 53 端口**（默认） | 53 | 1745 | 客户端 → 53 AGH → 1745 DNSMasq → 7874 Clash DNS / 上游 DNS | 想逐设备统计；装了 Clash、开着 DNS 劫持 / 转发也能用 |
+| **接管 53 端口**（默认） | 53 | 1745 | 客户端 → 53 AGH → 1745 DNSMasq → 上游（开启 Clash「DNS 转发」时为 7874 Clash DNS，否则 WAN / ISP DNS） | 想逐设备统计；装了 Clash、开着 DNS 劫持 / 转发也能用 |
 | **PassWall 前置** | 53 | 1745 | 客户端 → 53 AGH → 11400 起 PassWall DNS → 分流 | 装了 PassWall、不想关它的 DNS 劫持，又想保留过滤与统计 |
 | DNSMasq 上游 | 5333 | 53 | 客户端 → 53 DNSMasq → 5333 AGH → 自动上游 | 不想让 AGH 占 53，且没有程序抢 53 |
 | Clash 前置 | 5335 | 53 | 客户端 → Clash 劫持 → 7874 Clash DNS → 5335 AGH → 真实 DNS | 不想让 AGH 占 53，不需要逐设备统计 |
@@ -51,17 +51,20 @@ Clash 开着 DNS 劫持和 DNS 转发时：
       → 1745 DNSMasq → 7874 Clash DNS（fake-IP、分流）→ 真实 DNS
 ```
 
+> 没开「DNS 转发」时，DNSMasq 直接用它自己的上游（WAN / ISP DNS）解析，链路里**不会**出现 `7874`。用 `uci get dhcp.@dnsmasq[0].server` 可确认：有 `127.0.0.1#7874` 才说明查询交给了 Clash DNS。此时过滤与按设备统计照常，只是 fake-IP 与 Clash 分流规则对 DNS 不生效。
+
 插件会写入独立的 `agh_dns_redirect` 链（`priority -101`），排在 Clash 规则之前，把局域网设备的 53 查询（IPv4 + IPv6）收回路由器 53 端口。所以 Clash 的劫持目标写 `:53`、`:1745` 还是 `:7874`，都不会跳过 AdGuard Home。每次应用都会实际校验规则是否存在，被防火墙重载或固件脚本清掉时自动重建。
 
 > KuWrt / iStoreOS 25.12 的 DNSMasq 内置「DNS 劫持」（`dns_redirect`）以 `-105` 优先级运行，会抢在收回链之前。插件在「接管 53」「PassWall 前置」下会自动关闭并记录，停止、切换或卸载时恢复；若被固件或其它插件重新开启，状态页会提示重新保存当前接管方式。
 
-过滤、逐设备统计、fake-IP 与分流可以同时保留。Clash 必须保持运行（DNSMasq 上游指向 7874），停止时会解析失败。
+开启「DNS 转发」时，过滤、逐设备统计、fake-IP 与分流可以同时保留；此时 Clash 必须保持运行（DNSMasq 上游指向 7874），停止会解析失败。未开启「DNS 转发」则不依赖 Clash DNS，但 fake-IP 与 Clash 的 DNS 分流不生效。
 
 ### 检查
 
 ```sh
 nft list chain inet fw4 agh_dns_redirect
 nft list chain inet fw4 dstnat | grep 'Clash DNS Hijack'
+uci get dhcp.@dnsmasq[0].server    # 含 127.0.0.1#7874 表示已交给 Clash DNS
 ```
 
 - 有 `agh_dns_redirect` 链且含 `redirect to :53`：正常；
@@ -170,7 +173,7 @@ DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式
 | 方式 | 顺序要求 | 说明 |
 |---|---|---|
 | Clash 前置 | 无 | AdGuard Home 上游是真实 DNS，不依赖 Clash |
-| 接管 53 端口 | 可与 Clash 劫持同用 | 自定义链先收回 53，再经 DNSMasq（1745）交给 Clash（7874） |
+| 接管 53 端口 | 可与 Clash 劫持同用 | 自定义链先收回 53，再经 DNSMasq（1745）；开启 Clash「DNS 转发」时交给 7874，否则走 WAN DNS |
 | PassWall 前置 | PassWall 启动后分流 | 收回链先占 53，上游指向 PassWall DNS；未启动时回退 1745 |
 | DNSMasq 上游 / 仅面板 | 无 | 不涉及 53 端口劫持 |
 
