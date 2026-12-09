@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.13-11` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.asia) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
+`v1.3.13-13` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.asia) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,18 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.13-13
+
+- **设置页排版重整**：启用开关与 DNS 接管方式各占一行，端口 / 监听地址 / 更新通道 / 反代、接口 / 安装位置 / 工作目录 / 布局分两行四列。
+- **开关分组加线框**：启用开关行与 DNS 缓存两个开关加上线框，缓存两开关并排并以竖线分隔。
+- **两卡字段并排**：修改密码、统计与日志保留改为一行并排，密码框补充灰色占位提示。
+
+### 1.3.13-12
+
+- **界面布局**：新增「界面布局」，默认居中 1200，可切换为自动适应铺满可用宽度。
+- **设置页**：表单项两栏对齐，界面布局放到最后；过滤统计表格线改用主题绿。
+- **顶栏**：按钮与图标缩小，布局切换图标改为左右双箭头。
 
 ### 1.3.13-11
 
