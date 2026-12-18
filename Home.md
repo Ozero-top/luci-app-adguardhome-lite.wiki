@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.13-19` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.asia) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
+`v1.3.13-20` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.asia) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,12 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.13-20
+
+- **预置规则下载源自动选择**：过滤规则页新增「自动选择（推荐）」，并发探测 jsDelivr 多入口、GitHub 直连与反代，按耗时选最快源并缓存 24 小时；优先 IPv4，被劫持的反代自动排除。
+- **更新失败自愈**：手动「更新规则」失败会重新探测并迁移预置列表后重试；切换下载源会显示实际命中的地址。
+- **反代调整**：GitHub 反代默认改为 `ghproxy.net`，移除已停止解析的 `ghfast.top`。
 
 ### 1.3.13-19
 
