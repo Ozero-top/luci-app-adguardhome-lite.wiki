@@ -12,7 +12,7 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 
 | 步骤 | 做什么 | 位置 |
 |---|---|---|
-| 1 | 安装插件 | 新版 LuCI 上传 ipk；25.12 / apk 系统运行 `install.sh` |
+| 1 | 安装插件 | 新版 LuCI 上传 ipk；25.12 / apk 系统可用 `.apk` 或 `install.sh`；离线可用 `.run`（自动识别 opkg / apk，24.10 / 25.12 均可用） |
 | 2 | 安装内核 | 服务 → **AdGuard Home 管理中心** → 概览 → 「安装/更新内核」 |
 | 3 | 一键启用 | 概览 → 「一键启用」，再用 `admin` / `admin123` 打开 AGH 面板 |
 
@@ -127,7 +127,7 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 
 ## 适用范围
 
-适用：OpenWrt 23.05 / 24.10、ImmortalWrt、iStoreOS 及基于新版 LuCI 的衍生固件；OpenWrt 22.03 及更早使用 `legacy` 包；25.12 起固件改用 apk，使用 `install.sh`。
+适用：OpenWrt 23.05 / 24.10、ImmortalWrt、iStoreOS 及基于新版 LuCI 的衍生固件；OpenWrt 22.03 及更早使用 `legacy` 包；25.12 起固件改用 apk，可用 `.apk` 安装包、`install.sh` 或离线 `.run`（`.run` 自动识别 opkg / apk，22.03–25.12 含 24.10 / 25.12 均可用）。
 
 不适用：Docker、NAS、普通 Linux 发行版；LoongArch 架构暂不支持。
 
