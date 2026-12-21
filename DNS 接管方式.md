@@ -18,7 +18,8 @@
 |---|---|
 | 逐设备统计、所有域名先过滤，同时保留 fake-IP 与分流 | 「接管 53」+ Clash DNS 劫持 / 转发 |
 | 装了 PassWall，不想关闭它的 DNS 劫持 | 「PassWall 前置」 |
-| 不使用 Clash / PassWall | 「接管 53」 |
+| 装了 OpenBox，DNS 接管保持「DNSMasq 转发」 | 「接管 53」（自动识别，无需额外设置） |
+| 不使用 Clash / PassWall / OpenBox | 「接管 53」 |
 | 不想让 AGH 占 53，也不在乎逐设备统计 | 「Clash 前置」 |
 | 只想打开面板 | 「仅面板」 |
 
@@ -162,7 +163,7 @@ DNSMasq 中已有的 `server=/corp.example/10.0.0.1` 会被保留，不同方式
 
 ## 8. 启动顺序
 
-开机顺序固定为 **DNSMasq（19）→ AdGuard Home（95）→ Clash / PassWall（99）**：
+开机顺序固定为 **DNSMasq（19）→ AdGuard Home（95）→ Clash / PassWall / OpenBox（99）**：
 
 - 接管 53 时，AdGuard Home 依赖先启动的 DNSMasq（1745）；
 - Clash 前置时，Clash 的上游写着 `127.0.0.1:5335`，必须等 AdGuard Home 先监听；
@@ -191,3 +192,21 @@ Clash 重启期间 DNS 会短暂中断 1～2 秒，属正常现象。
 - 切换后建议在概览点「开始检测」，确认内核、进程、端口与 53 链路正常。
 
 相关检查命令见 [[排障手册]]。
+
+---
+
+## 10. OpenBox 协同（接管 53 自动识别）
+
+OpenBox（OpenWrt 代理插件）使用「DNSMasq 转发」接管 DNS 时，插件保持「接管 53 端口」即可，**不需要新增或切换接管方式**，也不会修改 OpenBox 自身文件：
+
+```text
+客户端 → 53 AdGuard Home（过滤、逐设备统计）
+      → 1745 DNSMasq → 7853 OpenBox（FakeIP、按域名 / 全量分流）→ 代理上游
+```
+
+- OpenBox 写入 DNSMasq 配置目录的 `open-box.conf`（`server=/域名/127.0.0.1#7853`）由 OpenBox 管理；插件只在文件缺失 / 被改坏时从 OpenBox 源文件补回；
+- OpenBox 管理 DNSMasq 上游（`server` / `noresolv` / `resolvfile`）期间，插件快照只备份端口，停止、重启或切换接管方式都不会覆盖 OpenBox 或用户设置的上游；
+- 从「DNSMasq 上游」等模式切回接管 53 时，会自动清理指向失效本机端口（如 `/#/127.0.0.1#5333`）或旧 Clash 端口（`127.0.0.1#7874`）的默认上游；若 `noresolv=1` 且没有可用默认上游，则恢复原有上游；
+- 若 OpenBox 的 DNS 接管方式为劫持 / TUN / 重定向类，会与「接管 53」冲突，概览页会给出提示，请把 OpenBox 改回「DNSMasq 转发」；
+- OpenBox 内核未运行或 7853 未监听时，概览页提示 OpenBox 未就绪；开机后 OpenBox 比 AdGuard Home 晚数十秒就绪，期间其托管域名可能短暂解析失败，属正常现象；
+- 自检与排查可看 `uci get dhcp.@dnsmasq[0].port`（应为 1745）、`uci get dhcp.@dnsmasq[0].server`（应不含失效本机端口）、`ls /tmp/dnsmasq.*.d/open-box.conf`；概览「DNS 链路」正常时显示 `OpenBox 7853` 节点。
