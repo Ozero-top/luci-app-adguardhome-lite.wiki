@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.13-20` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.asia) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
+`v1.3.18` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ozero.asia) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,22 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.18
+
+- **mosdns 组网方案**：新增《mosdns 分流与代理组网方案》文档，面板与 README 加入入口。
+- **面板体验**：内核安装改用独立进度弹窗，插件更新弹窗支持点击遮罩 / Esc 关闭并在失败时复位；切换接管方式时锁定「不参与接管的客户端」；规则静默刷新保留错误提示。
+- **规则与备份修复**：预置规则地址遵循 `preset_source`；备份导入后恢复订阅原停用状态；更新间隔支持按月；补齐 `action_busy`、`backup_empty` 等错误码。
+- **Android 0.1.26**：GET 请求携带 LuCI 令牌，修复内核配置读取、备份导出与旧版扫描；保存 YAML 携带 `base_hash` 防止并发覆盖；新增配置备份导出 / 导入。
+- **清理**：移除 OpenClash 已下线分支与无引用 CSS。
+
+### 1.3.13-22
+
+- **OpenBox 关闭残留清理**：应用 / 回退 DNS 接管时清理残留 nft 表，避免误伤 Clash fake-ip；接管判定增加内核运行条件；Clash 运行时优先展示 Clash DNS 链路。
+
+### 1.3.13-21
+
+- **OpenBox 适配**：保持「接管 53 端口」自动识别「DNSMasq 转发」；接管期间不覆盖 OpenBox 上游配置，自动清理失效上游并自愈转发规则；链路增加 OpenBox 节点。
 
 ### 1.3.13-20
 
