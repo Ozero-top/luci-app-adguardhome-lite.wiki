@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.18` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ten-zero.xyz/) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
+`v1.3.18-2` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ten-zero.xyz/) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,12 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.18-2
+
+- **日志开关**：设置 → 运行与接管新增「启用日志」；关闭后停止记录查询日志与运行日志，隐藏「运行日志」页签并禁止进入，过滤统计不受影响；重新开启即恢复，旧配置默认开启。
+- **界面与日志收口**：移除顶栏重复的服务状态块；关闭日志后停止服务不再写入插件运行日志；设置页开关说明统一排在标题下方。
+- **安装与维护**：修复 `install.sh` 默认版本指向 Release 标签与卸载残留 Lua 模块 / 翻译文件的问题；`bump_version.py` 同步 `install.sh`，并修复同主版本升版时 apk 文件名重复拼接。
 
 ### 1.3.18
 
