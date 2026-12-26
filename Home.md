@@ -2,7 +2,7 @@
 
 OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、DNS 接管、过滤与看护一体化，支持三步上手、低侵入 DNS 接管。
 
-`v1.3.18-2` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ten-zero.xyz/) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
+`v1.3.18-3` ｜ GPL-3.0-or-later ｜ [Releases](https://github.com/Ozero-top/luci-app-adguardhome-lite/releases) ｜ [Issues](https://github.com/Ozero-top/luci-app-adguardhome-lite/issues) ｜ [AGH管理中心官网](https://agh.ten-zero.xyz/) ｜ [SmartDNS 组网设置说明](docs/DNS分流与代理组网方案.md)
 
 > 插件负责安装、DNS 接管、过滤与统计；更细的高级项仍在 AdGuard Home 面板调整。
 
@@ -25,6 +25,12 @@ OpenWrt / ImmortalWrt / iStoreOS 的 AdGuard Home LuCI 管理中心：安装、D
 ---
 
 ## 最近更新
+
+### 1.3.18-3
+
+- **密码不一致识别**：AGH 返回 401/403 时不再误报「统计接口不可用」，概览明确提示密码不一致，并退避轮询，避免触发 AGH 登录封禁与日志刷屏。
+- **一键同步 AGH 新密码**：概览提示条新增「同步 AGH 新密码」，输入在 AGH 原生面板改好的密码，插件验证通过后只更新本地凭据并恢复统计，不重启服务。
+- **取消密码长度限制**：插件与 Android 端取消新密码至少 8 位限制，只校验非空且不含换行等控制字符。
 
 ### 1.3.18-2
 
